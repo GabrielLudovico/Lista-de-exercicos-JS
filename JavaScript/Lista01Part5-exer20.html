@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercícios com Formulário</title>
+</head>
+<body>
+
+<h1>Exercícios (Sem prompt)</h1>
+
+<!-- QUESTÃO 5 -->
+<h2>Verificação de Idade</h2>
+<input type="number" id="idade" placeholder="Digite sua idade">
+<button onclick="verificarIdade()">Verificar</button>
+<p id="resIdade"></p>
+
+<!-- QUESTÃO 6 -->
+<h2>Par ou Ímpar</h2>
+<input type="number" id="numero">
+<button onclick="verificarPar()">Verificar</button>
+<p id="resPar"></p>
+
+<!-- QUESTÃO 7 -->
+<h2>Nota do Aluno</h2>
+<input type="number" id="nota" step="0.1">
+<button onclick="verificarNota()">Verificar</button>
+<p id="resNota"></p>
+
+<!-- QUESTÃO 8 -->
+<h2>Positivo, Negativo ou Zero</h2>
+<input type="number" id="num2">
+<button onclick="verificarNumero()">Verificar</button>
+<p id="resNum"></p>
+
+<script>
+// QUESTÃO 5
+function verificarIdade() {
+    let idade = Number(document.getElementById("idade").value);
+    let res = document.getElementById("resIdade");
+
+    if (idade < 12) {
+        res.textContent = "Criança";
+    } else if (idade <= 17) {
+        res.textContent = "Adolescente";
+    } else {
+        res.textContent = "Adulto";
+    }
+}
+
+// QUESTÃO 6
+function verificarPar() {
+    let numero = Number(document.getElementById("numero").value);
+    let res = document.getElementById("resPar");
+
+    if (numero % 2 === 0) {
+        res.textContent = "Par";
+    } else {
+        res.textContent = "Ímpar";
+    }
+}
+
+// QUESTÃO 7
+function verificarNota() {
+    let nota = Number(document.getElementById("nota").value);
+    let res = document.getElementById("resNota");
+
+    if (nota >= 7) {
+        res.textContent = "Aprovado";
+    } else if (nota >= 5) {
+        res.textContent = "Recuperação";
+    } else {
+        res.textContent = "Reprovado";
+    }
+}
+
+// QUESTÃO 8 (usando operador ternário)
+function verificarNumero() {
+    let num = Number(document.getElementById("num2").value);
+    let res = document.getElementById("resNum");
+
+    res.textContent = num > 0 ? "Positivo" : num < 0 ? "Negativo" : "Zero";
+}
+</script>
+</body>
+</html>

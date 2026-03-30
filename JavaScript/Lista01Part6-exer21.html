@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Fila de Atendimento</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; padding: 20px; }
+        .paineis { display: flex; gap: 20px; margin-top: 20px; }
+        .painel { border: 1px solid #ccc; padding: 15px; border-radius: 8px; flex: 1; }
+        input, button { padding: 10px; margin: 5px 0; }
+    </style>
+</head>
+<body>
+
+    <h2>Sistema de Atendimento</h2>
+    
+    <!-- Interface de Entrada (Questão 20/21) -->
+    <input type="text" id="nomeCliente" placeholder="Nome do cliente">
+    <button onclick="entrarNaFila()">Entrar na Fila</button>
+    <button onclick="atenderProximo()">Atender Próximo</button>
+
+    <div class="paineis">
+        <!-- Vetor 1: Fila de Espera -->
+        <div class="painel">
+            <h3>Fila de Espera Atual</h3>
+            <ul id="listaFila"></ul>
+        </div>
+
+        <!-- Vetor 2: Histórico de Atendimento -->
+        <div class="painel">
+            <h3>Histórico de Atendimentos</h3>
+            <ul id="listaHistorico"></ul>
+        </div>
+    </div>
+
+    <script>
+        // 1. Vetores para armazenar as informações [1]
+        let filaEspera = []; 
+        let historicoAtendimento = [];
+
+        // Formatador de data e hora conforme exigido [1]
+        const formatador = new Intl.DateTimeFormat('pt-BR', {
+            hour: '2-digit', minute: '2-digit', second: '2-digit'
+        });
+
+        function entrarNaFila() {
+            const input = document.getElementById('nomeCliente');
+            const nome = input.value;
+
+            if (nome.trim() === "") return alert("Digite o nome da pessoa!");
+
+            const agora = Date.now(); // Obtendo timestamp para cálculos futuros [1]
+            
+            // 2. Inserindo no final da fila com push() [1]
+            filaEspera.push({
+                nome: nome,
+                horaEntrada: formatador.format(agora),
+                timestampEntrada: agora
+            });
+
+            input.value = ""; // Limpa o campo
+            atualizarInterface(); // Exibe os dados a cada ação [1]
+        }
+
+        function atenderProximo() {
+            if (filaEspera.length === 0) return alert("Não há ninguém na fila!");
+
+            // 3. Removendo do início da fila com shift() [1]
+            const pessoa = filaEspera.shift();
+            
+            const agoraAtendimento = Date.now();
+            const tempoEsperaSegundos = Math.floor((agoraAtendimento - pessoa.timestampEntrada) / 1000);
+
+            // 4. Armazenando dados completos no histórico [1]
+            historicoAtendimento.push({
+                nome: pessoa.nome,
+                entrou: pessoa.horaEntrada,
+                atendido: formatador.format(agoraAtendimento),
+                espera: tempoEsperaSegundos + " segundos"
+            });
+
+            atualizarInterface(); // Exibe os dados a cada ação [1]
+        }
+
+        // Função para mostrar os dados nos dois vetores [1]
+        function atualizarInterface() {
+            // Exibição no Console (conforme solicitado no enunciado) [1]
+            console.log("FILA ATUAL:", filaEspera);
+            console.log("HISTÓRICO:", historicoAtendimento);
+
+            // Exibição na Página (Lógica da Questão 20) [1]
+            const listaFila = document.getElementById('listaFila');
+            const listaHistorico = document.getElementById('listaHistorico');
+
+            // Gera lista da fila de espera
+            listaFila.innerHTML = filaEspera.map(p => 
+                `<li>${p.nome} <small>(Entrou: ${p.horaEntrada})</small></li>`
+            ).join("");
+
+            // Gera lista do histórico
+            listaHistorico.innerHTML = historicoAtendimento.map(h => 
+                `<li><b>${h.nome}</b> - Espera: ${h.espera} <br> 
+                <small>Entrada: ${h.entrou} | Atendimento: ${h.atendido}</small></li>`
+            ).join("");
+        }
+    </script>
+
+</script>
+</body>
+</html>
